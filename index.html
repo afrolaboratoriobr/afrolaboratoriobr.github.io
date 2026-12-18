@@ -2083,6 +2083,276 @@
 
     }
 
+
+        /* =========================================================
+           EDIÇÃO ESPECIAL DE NATAL E FIM DE ANO
+           Mantém a identidade preta/amarela do Afrolaboratório e
+           acrescenta verde, vermelho, dourado e detalhes festivos.
+           Para retirar o tema depois das festas, apague este bloco CSS
+           e o bloco HTML com a classe "mensagem-fim-de-ano".
+           ========================================================= */
+
+        :root {
+            --natal-verde: #176b43;
+            --natal-verde-escuro: #0d3f2b;
+            --natal-vermelho: #c93632;
+            --natal-dourado: #e7b84b;
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(23,107,67,0.10), transparent 22%),
+                radial-gradient(circle at 88% 42%, rgba(201,54,50,0.08), transparent 20%);
+        }
+
+        /* Neve discreta em movimento, sem bloquear cliques. */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            inset: -120px 0 0;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.30;
+            background-image:
+                radial-gradient(2px 2px at 30px 40px, #fff 98%, transparent),
+                radial-gradient(2px 2px at 110px 150px, #fff 98%, transparent),
+                radial-gradient(3px 3px at 190px 80px, #fff 98%, transparent),
+                radial-gradient(2px 2px at 270px 210px, #fff 98%, transparent),
+                radial-gradient(2px 2px at 350px 120px, #fff 98%, transparent);
+            background-size: 420px 280px;
+            animation: neveCaindo 18s linear infinite;
+        }
+
+        body::after {
+            opacity: 0.16;
+            background-size: 310px 230px;
+            animation-duration: 28s;
+            animation-delay: -9s;
+        }
+
+        @keyframes neveCaindo {
+            from { transform: translateY(-40px); }
+            to { transform: translateY(320px); }
+        }
+
+        header {
+            border-bottom: 3px solid var(--natal-verde);
+            box-shadow: 0 3px 0 rgba(201,54,50,0.75);
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -5px;
+            height: 3px;
+            background: repeating-linear-gradient(90deg,
+                var(--natal-vermelho) 0 24px,
+                var(--natal-dourado) 24px 48px,
+                var(--natal-verde) 48px 72px);
+        }
+
+        .hero {
+            background:
+                radial-gradient(circle at 82% 18%, rgba(23,107,67,0.32), transparent 28%),
+                radial-gradient(circle at 12% 88%, rgba(201,54,50,0.14), transparent 25%),
+                var(--preto);
+        }
+
+        .hero-tag {
+            background: var(--natal-verde);
+            color: #fff;
+            border: 1px solid var(--natal-dourado);
+            box-shadow: 5px 5px 0 rgba(201,54,50,0.75);
+        }
+
+        .hero h1 span,
+        .section-title span {
+            text-shadow: 3px 3px 0 rgba(23,107,67,0.45);
+        }
+
+        .hero-decoration {
+            border-color: var(--natal-verde);
+            outline: 8px solid rgba(201,54,50,0.72);
+            outline-offset: 10px;
+        }
+
+        .ticker {
+            background: var(--natal-verde);
+            color: #fff;
+            border-top-color: var(--natal-dourado);
+            border-bottom-color: var(--natal-vermelho);
+        }
+
+        .ticker span::after {
+            content: "  ✦  BOAS FESTAS  ✦";
+            color: var(--natal-dourado);
+        }
+
+        .mensagem-fim-de-ano {
+            padding: 42px 0;
+            background: linear-gradient(110deg, var(--natal-verde-escuro), #145438 55%, #7c2424);
+            color: #fff;
+            border-top: 4px solid var(--natal-dourado);
+            border-bottom: 4px solid var(--natal-vermelho);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mensagem-fim-de-ano .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mensagem-fim-de-ano small {
+            display: block;
+            color: var(--natal-dourado);
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .mensagem-fim-de-ano h2 {
+            font-family: var(--titulo);
+            font-size: clamp(38px, 5vw, 66px);
+            line-height: 0.95;
+            margin-bottom: 10px;
+        }
+
+        .mensagem-fim-de-ano p {
+            max-width: 760px;
+            color: #f0eee6;
+            line-height: 1.7;
+        }
+
+        .mensagem-fim-de-ano .selo-festas {
+            flex: 0 0 auto;
+            width: 116px;
+            height: 116px;
+            border: 3px solid var(--natal-dourado);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            font-family: var(--titulo);
+            font-size: 24px;
+            line-height: 0.95;
+            color: var(--natal-dourado);
+            transform: rotate(8deg);
+            box-shadow: 6px 6px 0 rgba(0,0,0,0.22);
+        }
+
+        .sobre-destaque,
+        .projeto-destaque {
+            box-shadow: 12px 12px 0 var(--natal-verde);
+        }
+
+        .espaco-card,
+        .projeto-card,
+        .atualizacao-painel {
+            border-top-color: var(--natal-verde);
+        }
+
+        .integrante-card {
+            border-top-color: var(--natal-verde);
+        }
+
+        .oficina-card {
+            border-left-color: var(--natal-verde);
+        }
+
+        .agenda-data {
+            background: var(--natal-verde);
+            color: #fff;
+            border: 1px solid var(--natal-dourado);
+        }
+
+        .noticia-conteudo {
+            border-top-color: var(--natal-verde);
+        }
+
+        .noticia-botao {
+            border-color: var(--natal-dourado);
+            color: var(--natal-dourado);
+        }
+
+        .noticia-botao:hover {
+            background: var(--natal-verde);
+            color: #fff;
+        }
+
+        .contato {
+            background: var(--natal-verde);
+            color: #fff;
+        }
+
+        .contato h2 span {
+            color: var(--natal-dourado);
+            -webkit-text-stroke: 1px var(--preto);
+        }
+
+        .contato-link {
+            border-bottom-color: rgba(255,255,255,0.65);
+        }
+
+        .contato-link:hover {
+            background: var(--natal-vermelho);
+            color: #fff;
+        }
+
+        .administrativo-endereco {
+            background: var(--natal-verde);
+            color: #fff;
+            box-shadow: 10px 10px 0 var(--natal-vermelho);
+        }
+
+        .tag {
+            background: var(--natal-verde);
+            color: #fff;
+            border: 1px solid var(--natal-dourado);
+        }
+
+        footer {
+            border-top: 4px solid var(--natal-verde);
+            background-image: radial-gradient(circle at 90% 10%, rgba(201,54,50,0.13), transparent 24%);
+        }
+
+        .footer-logo,
+        .footer-column h4 {
+            color: var(--natal-dourado);
+        }
+
+        @media (max-width: 600px) {
+            .mensagem-fim-de-ano .container {
+                align-items: flex-start;
+            }
+
+            .mensagem-fim-de-ano .selo-festas {
+                width: 82px;
+                height: 82px;
+                font-size: 18px;
+            }
+
+            body::before,
+            body::after {
+                opacity: 0.12;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body::before,
+            body::after {
+                animation: none;
+            }
+        }
+
 </style>
 
 </head>
@@ -2350,7 +2620,7 @@
             <div class="ticker-content">
 
                 <span>
-                    ARTE URBANA ✦ CULTURA NEGRA ✦ EDUCAÇÃO ✦
+                    ARTE URBANA ✦ CULTURA NEGRA ✦ EDUCAÇÃO ✦ BOAS FESTAS ✦
                 </span>
 
                 <span>
@@ -2362,7 +2632,7 @@
                 </span>
 
                 <span>
-                    ARTE URBANA ✦ CULTURA NEGRA ✦ EDUCAÇÃO ✦
+                    ARTE URBANA ✦ CULTURA NEGRA ✦ EDUCAÇÃO ✦ BOAS FESTAS ✦
                 </span>
 
                 <span>
@@ -2377,7 +2647,23 @@
 
         </div>
 
-
+        <!-- =====================================================
+             MENSAGEM ESPECIAL DE NATAL E FIM DE ANO
+             Edite o título e o texto abaixo para atualizar a mensagem.
+             ===================================================== -->
+        <section class="mensagem-fim-de-ano" aria-label="Mensagem de Natal e fim de ano">
+            <div class="container">
+                <div>
+                    <small>Afrolaboratório • Boas festas</small>
+                    <h2>Celebrar conquistas.
+                        <br>Fortalecer territórios.</h2>
+                    <p>Que este fim de ano renove nossas forças e que o próximo ciclo venha com ainda mais arte, cultura, educação, encontros e transformação. Obrigado a todas as pessoas que caminharam com a gente!</p>
+                </div>
+                <div class="selo-festas" aria-hidden="true">
+                    BOAS<br>FESTAS ✦
+                </div>
+            </div>
+        </section>
 
         <!-- =====================================================
              AGENDA MENSAL E ÚLTIMAS NOTÍCIAS
